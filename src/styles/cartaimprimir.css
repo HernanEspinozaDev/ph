@@ -1,0 +1,430 @@
+/* ==========================================================================
+   Pastelería Hijitos — Vintage Diner Printable Menu Styles (Stitch Design)
+   ========================================================================== */
+
+.carta-vintage-root {
+  --carta-marfil: #f3e8d0;
+  --carta-burdeos: #782f35;
+  --carta-on-burdeos: #fbf0d8;
+  --carta-carbon: #252321;
+  --carta-dorado: #b69a62;
+  --carta-beige: #dcc9a7;
+  --carta-variant: #4d4635;
+
+  min-height: 100vh;
+  background-color: var(--carta-marfil);
+  color: var(--carta-carbon);
+  font-family: var(--font-carta-lora), Georgia, serif;
+}
+
+.carta-font-playfair {
+  font-family: var(--font-carta-playfair), Georgia, serif;
+}
+
+.carta-font-cinzel {
+  font-family: var(--font-carta-cinzel), Georgia, serif;
+}
+
+.carta-font-lora {
+  font-family: var(--font-carta-lora), Georgia, serif;
+}
+
+.carta-vintage-paper {
+  background-color: var(--carta-marfil);
+  background-image:
+    radial-gradient(rgba(120, 47, 53, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(182, 154, 98, 0.055) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.carta-sheet {
+  background-color: var(--carta-marfil);
+  border: 4px double var(--carta-dorado);
+  color: var(--carta-carbon);
+}
+
+.carta-book-spine {
+  background-image: linear-gradient(
+    90deg,
+    rgba(120, 47, 53, 0.12) 0px,
+    rgba(182, 154, 98, 0.18) 10px,
+    transparent 22px
+  );
+}
+
+.carta-dotted-leader {
+  border-bottom: 2px dotted rgba(182, 154, 98, 0.65);
+  min-width: 16px;
+}
+
+.carta-box-beige {
+  background-color: var(--carta-beige);
+  border: 2px solid var(--carta-dorado);
+  color: var(--carta-carbon);
+}
+
+.carta-badge-burdeos {
+  background-color: var(--carta-burdeos);
+  color: var(--carta-on-burdeos);
+  border: 1px solid var(--carta-dorado);
+}
+
+/* Ink saver mode (white paper & subtle warm boxes) */
+.carta-ink-saver {
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+.carta-ink-saver .carta-sheet {
+  background-color: #ffffff !important;
+}
+
+.carta-ink-saver .carta-book-spine {
+  background-image: none !important;
+}
+
+.carta-ink-saver .carta-box-beige {
+  background-color: #faf6ee !important;
+}
+
+/* Inline editable indicators */
+.carta-editable-trigger {
+  transition: background-color 150ms ease-out, outline-color 150ms ease-out;
+  border-radius: 2px;
+}
+
+.carta-editable-trigger:hover {
+  outline: 1px dashed var(--carta-dorado);
+  outline-offset: 2px;
+  background-color: rgba(220, 201, 167, 0.28);
+  cursor: text;
+}
+
+.carta-editable-input {
+  background-color: rgba(220, 201, 167, 0.48);
+  outline: 2px solid var(--carta-burdeos);
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+@page {
+  size: letter portrait;
+  margin: 6mm;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #f3e8d0 !important;
+    background-image: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.carta-print-white,
+  html.carta-print-white {
+    background: #ffffff !important;
+  }
+
+  .carta-vintage-root,
+  .carta-vintage-paper {
+    min-height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background-image: none !important;
+  }
+
+  .carta-sheets-stack {
+    display: block !important;
+    gap: 0 !important;
+  }
+
+  .carta-sheet {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .carta-sheet:last-of-type {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .carta-sheet-inner {
+    padding: 14px 18px !important;
+  }
+
+  .carta-cover-inner {
+    min-height: 242mm !important;
+    padding: 20px 24px !important;
+  }
+
+  /* Keep multi-column editorial grid layout in print */
+  .carta-print-grid-2 {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+  }
+
+  .carta-print-col-6 {
+    grid-column: span 6 / span 6 !important;
+  }
+
+  .carta-print-col-5 {
+    grid-column: span 5 / span 5 !important;
+  }
+
+  .carta-print-col-7 {
+    grid-column: span 7 / span 7 !important;
+  }
+
+  .carta-print-col-divider {
+    padding-right: 18px !important;
+    border-right: 1px solid #b69a62 !important;
+  }
+
+  .carta-print-grid-3 {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .carta-print-grid-index {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .carta-sheet li,
+  .carta-sheet article,
+  .carta-sheet figure {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .carta-sheet-title {
+    font-size: 36px !important;
+    line-height: 40px !important;
+  }
+
+  .carta-sheet-section-title {
+    font-size: 20px !important;
+    line-height: 26px !important;
+  }
+
+  .carta-item-title {
+    font-size: 15px !important;
+    line-height: 19px !important;
+  }
+
+  .carta-item-price {
+    font-size: 17px !important;
+    line-height: 21px !important;
+  }
+
+  .carta-item-desc {
+    font-size: 11.5px !important;
+    line-height: 15px !important;
+  }
+}
+
+/* ==========================================================================
+   Off-screen Stage for Direct PDF Capture (1 Sheet = 1 PDF Page, Synced Sizes)
+   ========================================================================== */
+.carta-pdf-stage {
+  --carta-pdf-height: 1204px;
+  position: fixed;
+  top: 0;
+  left: -20000px;
+  width: 920px;
+  pointer-events: none;
+  z-index: -1;
+  background-color: var(--carta-marfil);
+}
+
+.carta-pdf-stage[data-paper-format="a4"] {
+  --carta-pdf-height: 1320px;
+}
+
+.carta-ink-saver .carta-pdf-stage {
+  background-color: #ffffff;
+}
+
+.carta-pdf-stage .no-print {
+  display: none !important;
+}
+
+.carta-pdf-stage .carta-sheet {
+  width: 920px !important;
+  max-width: 920px !important;
+  height: var(--carta-pdf-height) !important;
+  margin: 0 !important;
+  padding: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+}
+
+.carta-pdf-stage .carta-cover-frame {
+  flex: 1 1 auto !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 10px !important;
+  box-sizing: border-box !important;
+}
+
+.carta-pdf-stage .carta-cover-inner {
+  flex: 1 1 auto !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 26px 32px !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+}
+
+.carta-pdf-stage .carta-sheet-inner {
+  flex: 1 1 auto !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 18px 24px !important;
+  box-sizing: border-box !important;
+}
+
+.carta-pdf-stage .carta-sheet-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.carta-pdf-stage .carta-sheet-header {
+  padding-bottom: 10px !important;
+  margin-bottom: 14px !important;
+}
+
+.carta-pdf-stage .carta-sheet-title {
+  font-size: 36px !important;
+  line-height: 40px !important;
+}
+
+.carta-pdf-stage .carta-sheet-subtitle {
+  font-size: 15px !important;
+  line-height: 20px !important;
+}
+
+.carta-pdf-stage .carta-section-heading {
+  padding-bottom: 4px !important;
+  margin-bottom: 10px !important;
+}
+
+.carta-pdf-stage .carta-sheet-section-title {
+  font-size: 20px !important;
+  line-height: 24px !important;
+}
+
+.carta-pdf-stage .carta-combos-section {
+  margin-bottom: 12px !important;
+}
+
+.carta-pdf-stage .carta-combo-card {
+  padding: 12px 14px !important;
+}
+
+.carta-pdf-stage .carta-divider-pdf {
+  margin-top: 14px !important;
+  margin-bottom: 14px !important;
+}
+
+.carta-pdf-stage .carta-col-stack {
+  gap: 18px !important;
+}
+
+.carta-pdf-stage .carta-item-list {
+  gap: 9px !important;
+}
+
+.carta-pdf-stage .carta-item-title {
+  font-size: 16.5px !important;
+  line-height: 20px !important;
+}
+
+.carta-pdf-stage .carta-item-price {
+  font-size: 19px !important;
+  line-height: 22px !important;
+}
+
+.carta-pdf-stage .carta-item-desc {
+  font-size: 12px !important;
+  line-height: 15.5px !important;
+}
+
+.carta-pdf-stage .carta-photo-wrap {
+  margin-bottom: 12px !important;
+}
+
+.carta-pdf-stage .carta-photo-img {
+  height: 128px !important;
+}
+
+.carta-pdf-stage .carta-photo-img-postres {
+  height: 148px !important;
+}
+
+.carta-pdf-stage .carta-sheet-footer {
+  margin-top: auto !important;
+  padding-top: 10px !important;
+}
+
+.carta-pdf-stage .carta-print-grid-2 {
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  gap: 22px !important;
+}
+
+.carta-pdf-stage .carta-print-col-6 {
+  grid-column: span 6 / span 6 !important;
+}
+
+.carta-pdf-stage .carta-print-col-5 {
+  grid-column: span 5 / span 5 !important;
+}
+
+.carta-pdf-stage .carta-print-col-7 {
+  grid-column: span 7 / span 7 !important;
+}
+
+.carta-pdf-stage .carta-print-col-divider {
+  padding-right: 20px !important;
+  border-right: 1px solid #b69a62 !important;
+}
+
+.carta-pdf-stage .carta-print-grid-3 {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+
+.carta-pdf-stage .carta-print-grid-index {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+
+

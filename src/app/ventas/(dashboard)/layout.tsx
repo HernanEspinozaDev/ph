@@ -50,6 +50,12 @@ export default function DashboardLayout({
                                 >
                                     Catering (Eventos)
                                 </Link>
+                                <Link
+                                    href="/ventas/cartaimprimir"
+                                    className="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
+                                >
+                                    Carta Imprimible
+                                </Link>
                             </div>
                         </div>
                         <div className="flex items-center">
@@ -74,6 +80,7 @@ export default function DashboardLayout({
                         <Link href="/ventas/resenas" className="text-sm font-medium text-gray-700 hover:text-blue-600">Reseñas</Link>
                         <Link href="/ventas/perfil" className="text-sm font-medium text-gray-700 hover:text-blue-600">Perfil</Link>
                         <Link href="/ventas/eventos" className="text-sm font-medium text-gray-700 hover:text-blue-600">Eventos</Link>
+                        <Link href="/ventas/cartaimprimir" className="text-sm font-medium text-gray-700 hover:text-blue-600">Carta Imprimible</Link>
                     </div>
                 </div>
             </nav>
