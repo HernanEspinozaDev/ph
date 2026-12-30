@@ -54,7 +54,7 @@ export async function GET(request: NextRequest) {
       // Fallback to public HTTPS fetch (needed in local dev when local R2 is empty)
     }
 
-    const upstream = await fetch(parsed.toString(), { cache: 'force-cache' });
+    const upstream = await fetch(parsed.toString());
     if (!upstream.ok) {
       return NextResponse.json(
         { error: `No se pudo obtener la imagen (${upstream.status}).` },
