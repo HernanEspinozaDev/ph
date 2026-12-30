@@ -33,6 +33,7 @@ import {
 } from './ornaments';
 import {
   DIGITAL_MENU_QR_URL,
+  formatClp,
   getCategoryPhotoCandidates,
   isExcludedFromPrintableMenu,
   mapProductsToSections,
@@ -51,6 +52,49 @@ interface CartaImprimirClientProps {
 }
 
 const ROMAN_NUMERALS = ['I', 'II', 'III', 'IV', 'V'];
+
+function PizzaTable({ products }: { products: PrintableProduct[] }) {
+  type Row = { name: string; ingredients: string; small?: number; large?: number };
+  const rows = new Map<string, Row>();
+  for (const product of products) {
+    const match = product.nombre.match(/^(.+?) · (22|Grande 38) cm$/i);
+    const name = match?.[1] ?? product.nombre;
+    const ingredients = product.ingredientes?.trim() ?? '';
+    // Keep different recipes separate, even when the flavor name matches.
+    const key = JSON.stringify([name, ingredients]);
+    const row: Row = rows.get(key) ?? { name, ingredients };
+    if (!match || match[2] === '22') row.small = product.precio;
+    else row.large = product.precio;
+    rows.set(key, row);
+  }
+
+  return (
+    <table className="w-full carta-font-lora text-left" aria-label="Precios de pizzas por tamaño">
+      <thead className="text-[#782F35] text-sm border-b border-[#B69A62]">
+        <tr className="align-bottom">
+          <th scope="col" className="pb-2">Sabor</th>
+          <th scope="col" className="pb-2 text-right">Individual<br />22 cm</th>
+          <th scope="col" className="pb-2 pl-3 text-right">Grande<br />38 cm</th>
+        </tr>
+      </thead>
+      {Array.from(rows, ([key, row]) => (
+        <tbody key={key} className="break-inside-avoid border-b border-[#B69A62]/40">
+          <tr className="carta-font-playfair text-lg">
+            <th scope="row" className="carta-item-title pt-2 pr-1">{row.name}</th>
+            {[row.small, row.large].map((price, index) => (
+              <td key={index} className="carta-item-price pt-2 pl-2 text-right font-bold tabular-nums text-[#782F35]">
+                {price === undefined ? '—' : formatClp(price)}
+              </td>
+            ))}
+          </tr>
+          <tr>
+            <td colSpan={3} className="carta-item-desc text-sm text-[#4D4635] pb-2">{row.ingredients}</td>
+          </tr>
+        </tbody>
+      ))}
+    </table>
+  );
+}
 
 function SectionHeader({
   title,
@@ -969,23 +1013,32 @@ export default function CartaImprimirClient({
                         <section className="lg:col-span-6 carta-print-col-6 lg:pr-6 lg:border-r lg:border-[#B69A62] carta-print-col-divider">
                           <SectionHeader title="PIZZAS" iconKey="pizzas" />
 
-                          {hasPizzasPhoto && (
-                            <div className="carta-photo-wrap mb-6">
-                              <StrategicPhoto
-                                candidates={photoCandidates.pizzas}
-                                currentIndex={photoIndexBySlot.pizzas}
-                                caption="Horneadas al momento con masa clásica de la casa"
-                                alt="Pizza artesanal recién horneada de Pastelería Hijitos"
-                                heightClass="h-44"
-                                photoClass="carta-photo-img"
-                                onNext={() => cyclePhoto('pizzas')}
-                                onHideSlot={() => hidePhotoSlot('pizzas')}
-                              />
-                            </div>
-                          )}
-
                           {sections.pizzas.length > 0 ? (
-                            showSectionList(sections.pizzas, rowEditable)
+                            <>
+                              {hasPizzasPhoto && (
+                                <div className="carta-photo-wrap mb-6">
+                                  <StrategicPhoto
+                                    candidates={photoCandidates.pizzas}
+                                    currentIndex={photoIndexBySlot.pizzas}
+                                    caption="Horneadas al momento con masa clásica de la casa"
+                                    alt="Pizza artesanal recién horneada de Pastelería Hijitos"
+                                    heightClass="h-44"
+                                    photoClass="carta-photo-img-pizzas"
+                                    onNext={() => cyclePhoto('pizzas')}
+                                    onHideSlot={() => hidePhotoSlot('pizzas')}
+                                  />
+                                </div>
+                              )}
+                              <PizzaTable products={sections.pizzas} />
+                              {rowEditable && (
+                                <details className="no-print mt-4">
+                                  <summary className="cursor-pointer text-[#782F35] font-semibold mb-3">
+                                    Editar u ocultar pizzas por tamaño
+                                  </summary>
+                                  {showSectionList(sections.pizzas, true)}
+                                </details>
+                              )}
+                            </>
                           ) : (
                             <p className="carta-font-lora text-[14px] italic text-[#4D4635]">
                               Sin productos disponibles en esta sección.

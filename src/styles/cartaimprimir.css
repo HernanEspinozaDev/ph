@@ -380,6 +380,10 @@
 }
 
 .carta-pdf-stage .carta-photo-img {
+  height: 76px !important;
+}
+
+.carta-pdf-stage .carta-photo-img-pizzas {
   height: 128px !important;
 }
 
